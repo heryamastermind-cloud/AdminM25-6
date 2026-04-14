@@ -1,0 +1,212 @@
+/* Reset + base */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+[data-theme="dark"] {
+  --bg: #212529;
+  --fg: #f8f9fa;
+  --card-bg: #343a40;
+  --accent: #0d6efd;
+}
+body[data-theme="dark"] {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .contact-card {
+  background-color: var(--card-bg);
+  color: var(--fg);
+}
+
+/* Layout */
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* Écrans */
+.screen {
+  display: none;
+}
+.screen.active {
+  display: block;
+}
+
+/* Carte accueil */
+.card {
+  border: 2px solid #0d6efd;
+  border-radius: 1rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  background: #e3f2fd;
+}
+.card p.spiritual {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #d63384;
+  margin: 0 0 0.5rem;
+}
+blockquote {
+  margin: 0;
+  font-style: italic;
+}
+
+/* Navigation */
+.nav {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+.nav button {
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #0d6efd;
+  color: white;
+  cursor: pointer;
+}
+.nav button:hover {
+  background: #0b5ed7;
+}
+
+/* Boutons généraux */
+button {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #6c757d;
+  color: white;
+  cursor: pointer;
+  margin: 0.2rem 0;
+  min-width: 120px;
+}
+button.primary {
+  background: #0d6efd;
+}
+button.primary:hover {
+  background: #0b5ed7;
+}
+button.error {
+  background: #dc3545;
+}
+button.warning {
+  background: #ffc107;
+}
+
+/* Formulaires */
+form {
+  margin: 1rem 0 1.5rem;
+}
+form label {
+  display: block;
+  margin: 0.5rem 0 0.2rem;
+  font-size: 0.9rem;
+}
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+form textarea {
+  resize: vertical;
+  min-height: 3rem;
+}
+
+/* Listes */
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+li {
+  padding: 0.5rem 0.75rem;
+  background: #e9ecef;
+  border-radius: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+li button {
+  margin-left: 0.5rem;
+}
+
+/* Totaux */
+.totals {
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+/* Contacts */
+.contact-card {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: #f8f9fa;
+}
+.contact-btns {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.contact-btns button {
+  flex: 1 1 auto;
+  min-width: 80px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #212529;
+  color: #f8f9fa;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.toast.show {
+  opacity: 1;
+}
+.toast.hidden {
+  display: none;
+}
+
+/* Thème */
+.theme-toggle {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: #e9ecef;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  #app {
+    max-width: 720px;
+    padding: 2rem;
+  }
+  .nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

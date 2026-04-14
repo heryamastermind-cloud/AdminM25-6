@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" sizes="192x192" href="favicon-192.png" />
+  <title>AdminM25-6 – Gestion financière</title>
+  <!-- CDN jsPDF minimal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 1. Écran d’accueil -->
+    <section id="home" class="screen active">
+      <h1>AdminM25-6</h1>
+      <div class="card">
+        <p class="spiritual">
+          Kc.160:79
+        </p>
+        <blockquote>
+          Les dîmes et offrandes sont l'argent de Dieu. Et les administrateurs doivent gérer cet argent avec droiture, par la révélation afin que le bélier se tienne loin de vous. L'argent de Dieu doit être pour l'œuvre de Dieu et ne doit pas servir à financer des choses charnelles.
+        </blockquote>
+      </div>
+      <nav class="nav">
+        <button data-nav="entries">Entrées</button>
+        <button data-nav="rights">Droits</button>
+        <button data-nav="exits">Sorties</button>
+        <button data-nav="reports">Rapports</button>
+        <button data-nav="contacts">Contacts</button>
+        <button data-nav="users">Utilisateurs</button>
+        <button data-nav="settings">Paramètres</button>
+      </nav>
+    </section>
+
+    <!-- 2. Login / Authentification -->
+    <section id="login" class="screen">
+      <h2>Connexion</h2>
+      <form id="loginForm">
+        <label>Utilisateur
+          <input type="text" name="username" required />
+        </label>
+        <label>Mot de passe
+          <input type="password" name="password" required />
+        </label>
+        <button type="submit">Se connecter</button>
+      </form>
+      <button id="createGuest">Créer un invité</button>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <!-- 3. Entrées -->
+    <section id="entries" class="screen">
+      <h2>Entrées</h2>
+      <form id="entryForm">
+        <input type="date" name="date" required />
+        <input type="text" name="label" placeholder="Libellé" />
+        <select name="category" required>
+          <option>Dîme</option>
+          <option>Offrande</option>
+          <option>Don</option>
+          <option>Prémices</option>
+          <option>Autre</option>
+        </select>
+        <input type="number" name="amount" step="0.01" required />
+        <textarea name="comment" placeholder="Commentaire"></textarea>
+        <button type="submit">Ajouter</button>
+      </form>
+      <div id="entriesList"></div>
+      <div class="totals">Totaux: <span id="entriesTotal"></span></div>
+    </section>
+
+    <!-- 4. Droits (automatiques + manuels) -->
+    <section id="rights" class="screen">
+      <h2>Droits</h2>
+      <div class="auto-rights">
+        <p><strong>10% (dîmes + offrandes)</strong></p>
+        <ul id="p10List"></ul>
+        <p><strong>20% (imprimerie, RS, dev, traduction)</strong></p>
+        <ul id="p20List"></ul>
+        <p><strong>15% (configurable)</strong></p>
+        <ul id="p15List"></ul>
+      </div>
+      <button id="validatePayment">✅ Valider paiement</button>
+    </section>
+
+    <!-- 5. Sorties -->
+    <section id="exits" class="screen">
+      <h2>Sorties</h2>
+      <form id="exitForm">
+        <input type="date" name="date" required />
+        <input type="text" name="label" placeholder="Libellé" />
+        <select name="category">
+          <option>Matériel</option>
+          <option>Loyer</option>
+          <option>Autres</option>
+        </select>
+        <input type="number" name="amount" step="0.01" required />
+        <textarea name="observation"></textarea>
+        <button type="submit">Ajouter</button>
+      </form>
+      <div id="exitsList"></div>
+      <div class="totals">Totaux: <span id="exitsTotal"></span></div>
+    </section>
+
+    <!-- 6. Rapports -->
+    <section id="reports" class="screen">
+      <h2>Rapports</h2>
+      <select id="yearSelect">
+        <option>2025</option>
+        <option>2026</option>
+        <option>2027</option>
+        <option>2028</option>
+      </select>
+      <div class="report-type">
+        <button data-report="monthly">Mensuel</button>
+        <button data-report="quarterly">Trimestriel</button>
+        <button data-report="yearly">Annuel</button>
+      </div>
+      <div id="reportResult"></div>
+      <div class="pdf-actions">
+        <button id="exportGlobalPdf">Export PDF global</button>
+        <button id="export10Pdf">Export PDF 10%</button>
+        <button id="export20Pdf">Export PDF 20%</button>
+        <button id="export15Pdf">Export PDF 15%</button>
+      </div>
+    </section>
+
+    <!-- 7. Contacts -->
+    <section id="contacts" class="screen">
+      <h2>Contacts administrateurs</h2>
+      <div class="contact-card">
+        <strong>10% : Raphaël Simo</strong>
+        <p>699 467 902 / 671 376 305</p>
+        <div class="contact-btns">
+          <button data-tel="699467902">Appeler</button>
+          <button data-whatsapp="699467902">WhatsApp</button>
+          <button data-copy="699467902">Copier</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <strong>20% : Arthur Zo'o</strong>
+        <p>699 273 141 / 671 985 201</p>
+        <div class="contact-btns">
+          <button data-tel="699273141">Appeler</button>
+          <button data-whatsapp="699273141">WhatsApp</button>
+          <button data-copy="699273141">Copier</button>
+        </div>
+      </div>
+      <div class="contact-card">
+        <strong>15% : Administrateur</strong>
+        <p>640 840 409 / 681 238 831</p>
+        <div class="contact-btns">
+          <button data-tel="640840409">Appeler</button>
+          <button data-whatsapp="640840409">WhatsApp</button>
+          <button data-copy="640840409">Copier</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Utilisateurs -->
+    <section id="users" class="screen">
+      <h2>Gestion utilisateurs</h2>
+      <button id="createAdmin">Créer admin</button>
+      <button id="createGuestUser">Créer invité</button>
+      <div id="usersList"></div>
+    </section>
+
+    <!-- 9. Paramètres -->
+    <section id="settings" class="screen">
+      <h2>Paramètres</h2>
+      <label>
+        Année sélectionnée
+        <select id="configYear">
+          <option>2025</option>
+          <option>2026</option>
+          <option>2027</option>
+          <option>2028</option>
+        </select>
+      </label>
+      <label>
+        % 10
+        <input type="number" id="p10Percent" value="10" min="0" max="100" />
+      </label>
+      <label>
+        % 20
+        <input type="number" id="p20Percent" value="20" min="0" max="100" />
+      </label>
+      <label>
+        % 15
+        <input type="number" id="p15Percent" value="15" min="0" max="100" />
+      </label>
+      <button id="resetData">Réinitialiser données</button>
+    </section>
+
+    <!-- Toast / notification -->
+    <div id="toast" class="toast hidden">
+      <p id="toastMessage"></p>
+    </div>
+  </div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>

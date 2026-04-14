@@ -1,0 +1,23 @@
+{
+  "name": "AdminM25-6 – Gestion financière",
+  "short_name": "AdminM25-6",
+  "description": "Application de gestion de dîmes, offrandes et droits financiers avec PDF et PWA.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#0d6efd",
+  "orientation": "portrait-primary",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
